@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ouvrage-repas
+  namespace: ouvrage-repas-apps
+  labels:
+    app: ouvrage-repas
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ouvrage-repas
+  template:
+    metadata:
+      labels:
+        app: ouvrage-repas
+    spec:
+      containers:
+        - name: web
+          image: ghcr.io/bricecamus/ouvrage-repas:main
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10

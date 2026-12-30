@@ -1,0 +1,6 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ouvrage-repas-apps
+  labels:
+    app.kubernetes.io/part-of: ouvrage-repas
