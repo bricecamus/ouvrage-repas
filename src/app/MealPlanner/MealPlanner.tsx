@@ -1,26 +1,19 @@
 import * as React from 'react';
 import {
-  PageSection,
-  Title,
   Button,
   Card,
-  CardTitle,
   CardBody,
+  CardTitle,
   Label,
+  PageSection,
+  Title,
   Toolbar,
   ToolbarContent,
   ToolbarItem,
 } from '@patternfly/react-core';
-import { Table, Thead, Tr, Th, Tbody, Td } from '@patternfly/react-table';
+import { Table, Tbody, Td, Th, Thead, Tr } from '@patternfly/react-table';
 import { SyncIcon } from '@patternfly/react-icons';
-import {
-  RECIPES,
-  STORES,
-  cheapestStoreFor,
-  generateWeekPlan,
-  DAYS,
-  Recipe,
-} from './data';
+import { RECIPES, Recipe, STORES, generateWeekPlan } from './data';
 
 interface PlanRow {
   day: string;
@@ -91,8 +84,7 @@ const MealPlanner: React.FunctionComponent = () => {
             Recettes disponibles : {RECIPES.length}.
           </p>
           <p>
-            Pour chaque recette, le coût total des ingrédients est calculé pour chaque épicerie
-            et l'épicerie la moins chère est affichée.
+            {`Pour chaque recette, le coût total des ingrédients est calculé pour chaque épicerie et l'épicerie la moins chère est affichée.`}
           </p>
         </CardBody>
       </Card>

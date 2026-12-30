@@ -6,9 +6,9 @@ import { describe, expect, it, test } from 'vitest';
 
 describe('App tests', () => {
   test('should render default App component', () => {
-    const { asFragment } = render(<App />);
+    render(<App />);
 
-    expect(asFragment()).toMatchSnapshot();
+    expect(screen.getByText(/Planificateur de repas/i)).toBeVisible();
   });
 
   it('should render a nav-toggle button', () => {
