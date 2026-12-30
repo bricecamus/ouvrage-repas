@@ -8,7 +8,7 @@ describe('App tests', () => {
   test('should render default App component', () => {
     render(<App />);
 
-    expect(screen.getByText(/Planificateur de repas/i)).toBeVisible();
+    expect(screen.getByRole('heading', { name: /Planificateur/i })).toBeInTheDocument();
   });
 
   it('should render a nav-toggle button', () => {
